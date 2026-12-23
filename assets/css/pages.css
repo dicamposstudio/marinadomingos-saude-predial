@@ -631,7 +631,7 @@
 .page-final-cta {
   position: relative;
   overflow: hidden;
-  background: var(--blue);
+  background: #286889;
   color: var(--white);
   padding-block: clamp(4.5rem, 8vw, 7rem);
 }
@@ -669,7 +669,7 @@
 
 .page-final-cta p {
   margin: 1.3rem 0 0;
-  color: rgba(255, 255, 255, 0.76);
+  color: var(--white);
 }
 
 .page-final-cta-action {
@@ -678,7 +678,7 @@
 }
 
 .page-final-cta-action small {
-  color: rgba(255, 255, 255, 0.68);
+  color: var(--white);
   text-align: center;
 }
 
