@@ -2,7 +2,7 @@
 :root {
   --ink: #09283b;
   --ink-soft: #274657;
-  --blue: #2f779e;
+  --blue: #296b90;
   --blue-bright: #5aa7cd;
   --ice: #eaf4f7;
   --sand: #f1ece4;
@@ -101,7 +101,8 @@ summary {
 }
 
 :focus-visible {
-  outline: 3px solid #f3b14c;
+  outline: 3px solid var(--ink);
+  box-shadow: 0 0 0 5px var(--white);
   outline-offset: 4px;
 }
 
@@ -742,7 +743,7 @@ summary {
 }
 
 .service-card.featured > span {
-  color: rgba(255, 255, 255, 0.75);
+  color: var(--white);
 }
 
 .service-card h3 {
@@ -759,7 +760,7 @@ summary {
 }
 
 .service-card.featured p {
-  color: rgba(255, 255, 255, 0.88);
+  color: var(--white);
 }
 
 .service-card strong {
@@ -1017,7 +1018,7 @@ summary {
 .final-cta {
   position: relative;
   overflow: hidden;
-  background: var(--blue);
+  background: #286889;
   color: var(--white);
 }
 
@@ -1043,7 +1044,7 @@ summary {
 }
 
 .final-cta .eyebrow {
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--white);
 }
 
 .final-cta h2 {
@@ -1074,7 +1075,7 @@ summary {
 
 .final-cta-action > span {
   text-align: center;
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--white);
   font-size: 0.8rem;
 }
 
@@ -1163,7 +1164,7 @@ summary {
   gap: 0.55rem;
   border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 999px;
-  background: #168b63;
+  background: #117653;
   box-shadow: 0 10px 30px rgba(5, 37, 29, 0.25);
   color: var(--white);
   padding: 0.75rem 1rem;
@@ -1311,7 +1312,8 @@ summary {
   .hero {
     min-height: auto;
     align-items: end;
-    padding-top: 18rem;
+    --hero-photo-height: 18rem;
+    padding-top: var(--hero-photo-height);
   }
 
   .hero-media img {
@@ -1320,7 +1322,7 @@ summary {
 
   .hero-overlay {
     background:
-      linear-gradient(180deg, rgba(246, 243, 237, 0.02) 0%, rgba(246, 243, 237, 0.28) 32%, rgba(246, 243, 237, 0.98) 58%, rgba(246, 243, 237, 1) 100%);
+      linear-gradient(180deg, rgba(246, 243, 237, 0.02) 0%, rgba(246, 243, 237, 0.12) calc(var(--hero-photo-height) - 4rem), rgba(246, 243, 237, 0.98) calc(var(--hero-photo-height) + 4rem), rgba(246, 243, 237, 1) 100%);
   }
 
   .scan-line {
@@ -1435,7 +1437,7 @@ summary {
 
 @media (max-width: 430px) {
   .hero {
-    padding-top: 14.5rem;
+    --hero-photo-height: 14.5rem;
   }
 
   .hero-eyebrow {
@@ -1477,11 +1479,33 @@ summary {
   .final-cta h2 {
     font-size: 2.65rem;
   }
+}
+
+@media (max-width: 800px) {
+  /* Reserva no cabeçalho para manter o WhatsApp fora da área de leitura. */
+  .header-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.5rem;
+    padding-right: 3.5rem;
+  }
+
+  .brand {
+    max-width: 100%;
+  }
+
+  .mobile-menu nav {
+    right: -3.5rem;
+    max-height: calc(100dvh - 5rem);
+    overflow-y: auto;
+  }
 
   .floating-whatsapp {
-    right: 0.85rem;
-    bottom: 0.85rem;
-    width: 3.35rem;
+    top: 0.8rem;
+    right: 1rem;
+    bottom: auto;
+    z-index: 51;
+    width: 2.9rem;
+    min-height: 2.9rem;
     justify-content: center;
     padding: 0;
   }
@@ -1653,7 +1677,8 @@ summary {
 
 .quote-field input:focus,
 .quote-field select:focus {
-  outline: none;
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
   border-color: var(--blue);
   background: var(--white);
   box-shadow: 0 0 0 4px rgba(47, 119, 158, 0.12);
@@ -2251,7 +2276,7 @@ summary {
 .page-final-cta {
   position: relative;
   overflow: hidden;
-  background: var(--blue);
+  background: #286889;
   color: var(--white);
   padding-block: clamp(4.5rem, 8vw, 7rem);
 }
@@ -2289,7 +2314,7 @@ summary {
 
 .page-final-cta p {
   margin: 1.3rem 0 0;
-  color: rgba(255, 255, 255, 0.76);
+  color: var(--white);
 }
 
 .page-final-cta-action {
@@ -2298,7 +2323,7 @@ summary {
 }
 
 .page-final-cta-action small {
-  color: rgba(255, 255, 255, 0.68);
+  color: var(--white);
   text-align: center;
 }
 
